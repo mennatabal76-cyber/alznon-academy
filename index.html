@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<head>
+<link rel="icon" href="logo.png>
+<link rel="apple-touch-icon" href="logo.png>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية الزنون لتحفيظ القرآن الكريم</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { navy: '#101C3C', gold: '#D4AF37', ivory: '#FAF8F2' },
+          fontFamily: { sans: ['Cairo', 'sans-serif'], amiri: ['Amiri', 'serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-ivory text-navy font-sans min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-50 bg-navy text-ivory border-b border-gold/30">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <button onclick="showView('home')" class="flex items-center gap-3 text-right">
+        <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/50 flex items-center justify-center text-gold font-bold text-lg">📖</div>
+        <div>
+          <div class="font-extrabold text-base sm:text-lg leading-tight">أكاديمية الزنون</div>
+          <div class="text-xs text-gold">لتحفيظ القرآن الكريم</div>
+        </div>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#about" onclick="showView('home')" class="hover:text-gold transition">عن الأكاديمية</a>
+        <a href="#tracks" onclick="showView('home')" class="hover:text-gold transition">المسارات</a>
+        <a href="#news" onclick="showView('home')" class="hover:text-gold transition">الأخبار</a>
+        <a href="#videos" onclick="showView('home')" class="hover:text-gold transition">الدروس</a>
+        <a href="#features" onclick="showView('home')" class="hover:text-gold transition">المميزات</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="header-admin-btn" onclick="showView('admin')" class="hidden border border-gold/50 text-gold font-bold text-xs px-3 py-2.5 rounded-xl hover:bg-gold/10 transition">
+          لوحة الإدارة
+        </button>
+        <button onclick="showView('portal')" class="bg-gold text-navy font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl hover:opacity-90 transition">
+          دخول / كود الطالب
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. الصفحة الرئيسية والأقسام العامة -->
+  <main id="view-home" class="flex-1">
+    <!-- الواجهة الترحيبية -->
+    <section class="bg-navy text-ivory py-14 sm:py-20 px-4">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold">
+            منصة متابعة ذكية بين الأكاديمية وولي الأمر
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-snug">
+            أكاديمية الزنون
+            <span class="block text-gold mt-1">لتحفيظ القرآن الكريم</span>
+          </h1>
+          <p class="text-ivory/80 text-sm sm:text-base leading-relaxed max-w-xl">
+            نرتقي بأبنائنا في حفظ كتاب الله وتجويده، مع متابعة يومية واضحة لولي الأمر عبر كود خاص لكل طالب.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button onclick="showView('portal')" class="bg-gold text-navy font-bold px-6 py-3 rounded-xl text-sm sm:text-base hover:opacity-90 transition">
+              إدخال كود الطالب الآن
+            </button>
+            <a href="#tracks" class="border border-gold/50 text-ivory px-6 py-3 rounded-xl text-sm sm:text-base hover:bg-gold/10 transition">
+              تعرّف على المسارات
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[#1A2B58] border border-gold/35 rounded-3xl p-7 text-center shadow-xl">
+          <p class="font-amiri text-2xl sm:text-3xl text-gold leading-loose">
+            ﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾
+          </p>
+          <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-gold/25 text-xs">
+            <div class="bg-navy/70 rounded-xl p-3"><b class="block text-gold text-base">4</b>مسارات</div>
+            <div class="bg-navy/70 rounded-xl p-3"><b class="block text-gold text-base">يومي</b>تقييم الحفظ</div>
+            <div class="bg-navy/70 rounded-xl p-3"><b class="block text-gold text-base">فوري</b>ربط بالكود</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- عن الأكاديمية -->
+    <section id="about" class="max-w-6xl mx-auto px-4 py-12">
+      <div class="bg-white border border-gold/25 rounded-3xl p-6 sm:p-10 grid md:grid-cols-2 gap-6 items-center">
+        <div>
+          <span class="text-xs font-bold text-gold">عن الأكاديمية</span>
+          <h2 class="text-2xl font-extrabold mt-1 mb-3">بيئة قرآنية تجمع بين الأصالة واليسر</h2>
+          <p class="text-sm text-navy/75 leading-relaxed">
+            تعمل أكاديمية الزنون على تنشئة جيل قرآني متقن للتلاوة والحفظ، مع إشراك الأسرة في كل خطوة من خلال تقارير مبسطة وسهلة الوصول.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm font-bold">
+          <div class="bg-ivory p-4 rounded-2xl border border-gold/20">✓ تصحيح مخارج الحروف</div>
+          <div class="bg-ivory p-4 rounded-2xl border border-gold/20">✓ خطط مراجعة ثابتة</div>
+          <div class="bg-ivory p-4 rounded-2xl border border-gold/20">✓ تحفيز وتكريم دوري</div>
+          <div class="bg-ivory p-4 rounded-2xl border border-gold/20">✓ متابعة سهلة لولي الأمر</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- المسارات التعليمية -->
+    <section id="tracks" class="max-w-6xl mx-auto px-4 py-8">
+      <h2 class="text-2xl font-extrabold text-center mb-6">المسارات التعليمية</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white border border-gold/25 rounded-2xl p-5">
+          <span class="text-xs font-bold text-gold">4 - 7 سنوات</span>
+          <h3 class="font-bold text-lg mt-1">التأسيس والتلقين</h3>
+          <p class="text-xs text-navy/70 mt-2">تلقين قصار السور والقاعدة النورانية بأسلوب محبب.</p>
+        </div>
+        <div class="bg-white border border-gold/25 rounded-2xl p-5">
+          <span class="text-xs font-bold text-gold">7 - 18 سنة</span>
+          <h3 class="font-bold text-lg mt-1">الحفظ المتقن</h3>
+          <p class="text-xs text-navy/70 mt-2">ورد يومي متوازن مع ضبط المتشابهات.</p>
+        </div>
+        <div class="bg-white border border-gold/25 rounded-2xl p-5">
+          <span class="text-xs font-bold text-gold">للحفّاظ</span>
+          <h3 class="font-bold text-lg mt-1">المراجعة والتثبيت</h3>
+          <p class="text-xs text-navy/70 mt-2">جدول دوري لمراجعة المحفوظ وتثبيته.</p>
+        </div>
+        <div class="bg-white border border-gold/25 rounded-2xl p-5">
+          <span class="text-xs font-bold text-gold">متقدم</span>
+          <h3 class="font-bold text-lg mt-1">التجويد والإجازة</h3>
+          <p class="text-xs text-navy/70 mt-2">إتقان الأحكام والتأهيل للسند المتصل.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- الأخبار والبوستات (تُدار من لوحة التحكم) -->
+    <section id="news" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold text-gold">جديد الأكاديمية</span>
+        <h2 class="text-2xl font-extrabold mt-1">الأخبار والإعلانات</h2>
+      </div>
+      <div id="public-news-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- الفيديوهات والدروس (تُدار من لوحة التحكم) -->
+    <section id="videos" class="max-w-6xl mx-auto px-4 py-8">
+      <div class="text-center mb-6">
+        <span class="text-xs font-bold text-gold">مكتبة الأكاديمية</span>
+        <h2 class="text-2xl font-extrabold mt-1">الدروس والمرئيات</h2>
+      </div>
+      <div id="public-videos-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- المميزات -->
+    <section id="features" class="max-w-6xl mx-auto px-4 py-10">
+      <div class="bg-navy text-ivory rounded-3xl p-6 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-xl font-extrabold text-gold">هل استلمت كود الطالب الخاص بابنك؟</h3>
+          <p class="text-sm text-ivory/80 mt-1">أدخل الكود الآن لمتابعة الحلقة والسورة الحالية والتقييم.</p>
+        </div>
+        <button onclick="showView('portal')" class="bg-gold text-navy font-bold px-6 py-3 rounded-xl text-sm shrink-0">
+          فتح شاشة كود الطالب
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 2. شاشة تسجيل الدخول وإدخال كود الطالب -->
+  <main id="view-portal" class="hidden flex-1 max-w-3xl w-full mx-auto px-4 py-10">
+    <button onclick="showView('home')" class="text-sm font-bold text-navy/70 hover:text-navy mb-4 inline-block">
+      ← العودة للصفحة الرئيسية
+    </button>
+
+    <div class="bg-white border border-gold/30 rounded-3xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div class="text-center">
+        <h2 class="text-2xl font-extrabold">بوابة ولي الأمر وإضافة الأبناء</h2>
+        <p class="text-xs text-navy/65 mt-1">أدخل كود الطالب لمتابعة الحفظ والفرع والتقييم اليومي</p>
+      </div>
+
+      <!-- تبويبات -->
+      <div class="grid grid-cols-2 gap-2 bg-ivory p-1.5 rounded-2xl border border-gold/20">
+        <button id="tab-code-btn" onclick="switchTab('code')" class="py-2.5 rounded-xl text-sm font-bold bg-navy text-gold">
+          إضافة ابن بالكود
+        </button>
+        <button id="tab-login-btn" onclick="switchTab('login')" class="py-2.5 rounded-xl text-sm font-bold text-navy/70">
+          تسجيل الدخول
+        </button>
+      </div>
+
+      <div id="alert-box" class="hidden rounded-xl px-4 py-3 text-sm font-semibold"></div>
+
+      <!-- نموذج إدخال كود الطالب -->
+      <div id="panel-code" class="space-y-5">
+        <form onsubmit="addStudentByCode(event)" class="flex flex-col sm:flex-row gap-3">
+          <input id="code-input" type="text" dir="ltr" placeholder="ZNN-101"
+            class="flex-1 bg-ivory border border-navy/20 rounded-xl px-4 py-3 text-center font-bold uppercase focus:outline-none focus:border-gold" />
+          <button type="submit" class="bg-gold text-navy font-bold px-6 py-3 rounded-xl hover:opacity-90">
+            ربط الطالب
+          </button>
+        </form>
+
+        <div id="quick-fill-container" class="flex flex-wrap gap-2 text-xs items-center"></div>
+
+        <div class="border-t border-gold/20 pt-5">
+          <h3 class="font-bold text-sm mb-3">الأبناء المربوطون (<span id="children-count">0</span>)</h3>
+          <div id="children-list" class="grid sm:grid-cols-2 gap-3"></div>
+        </div>
+      </div>
+
+      <!-- نموذج تسجيل الدخول التجريبي -->
+      <form id="panel-login" onsubmit="demoLogin(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-sm font-bold mb-1">رقم الجوال أو البريد الإلكتروني</label>
+          <input type="text" required placeholder="parent@example.com"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-sm font-bold mb-1">كلمة المرور</label>
+          <input type="password" required placeholder="••••••••"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-gold" />
+        </div>
+        <button type="submit" class="w-full bg-navy text-gold font-bold py-3 rounded-xl">
+          دخول (معاينة)
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- 3. لوحة الإدارة الداخلية (مخفية ولا تظهر للزوار العاديين) -->
+  <main id="view-admin" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <!-- رأس لوحة الإدارة -->
+    <div class="bg-navy text-ivory rounded-3xl p-6 border border-gold/35 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-xs font-bold mb-2">
+          لوحة التحكم الخاصة بفريق الإدارة
+        </span>
+        <h2 class="text-2xl font-extrabold">إدارة محتوى أكاديمية الزنون</h2>
+        <p class="text-xs text-ivory/75 mt-1">كل إضافة أو تعديل يُحفظ تلقائياً في المتصفح ويظهر فوراً في الموقع والبحث بالكود.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button onclick="showView('home')" class="border border-gold/50 text-ivory text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-gold/10 transition">
+          معاينة الموقع
+        </button>
+        <button onclick="logoutAdmin()" class="bg-red-500/20 border border-red-400/40 text-red-200 text-xs font-bold px-4 py-2.5 rounded-xl hover:bg-red-500/30 transition">
+          خروج من الإدارة
+        </button>
+      </div>
+    </div>
+
+    <!-- ملخص سريع -->
+    <div class="grid grid-cols-3 gap-3">
+      <div class="bg-white border border-gold/25 rounded-2xl p-4 text-center">
+        <span class="text-xs text-navy/65 block">إجمالي الطلاب</span>
+        <b id="stat-students" class="text-2xl text-navy font-extrabold">0</b>
+      </div>
+      <div class="bg-white border border-gold/25 rounded-2xl p-4 text-center">
+        <span class="text-xs text-navy/65 block">الأخبار والبوستات</span>
+        <b id="stat-news" class="text-2xl text-navy font-extrabold">0</b>
+      </div>
+      <div class="bg-white border border-gold/25 rounded-2xl p-4 text-center">
+        <span class="text-xs text-navy/65 block">الدروس والفيديوهات</span>
+        <b id="stat-videos" class="text-2xl text-navy font-extrabold">0</b>
+      </div>
+    </div>
+
+    <!-- تبويبات لوحة الإدارة -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-2xl border border-gold/25">
+      <button id="admin-tab-students" onclick="switchAdminTab('students')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-navy text-gold">
+        الطلاب والمتابعة
+      </button>
+      <button id="admin-tab-news" onclick="switchAdminTab('news')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-navy/70">
+        الأخبار والبوستات
+      </button>
+      <button id="admin-tab-videos" onclick="switchAdminTab('videos')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-navy/70">
+        الفيديوهات والدروس
+      </button>
+      <button id="admin-tab-settings" onclick="switchAdminTab('settings')" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-navy/70">
+        إعدادات الدخول
+      </button>
+    </div>
+
+    <div id="admin-alert" class="hidden rounded-xl px-4 py-3 text-sm font-semibold"></div>
+
+    <!-- أ) قسم إدارة الطلاب -->
+    <section id="admin-panel-students" class="grid lg:grid-cols-12 gap-6 items-start">
+      <form onsubmit="saveStudentForm(event)" class="lg:col-span-5 bg-white border border-gold/25 rounded-3xl p-6 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 id="student-form-title" class="font-extrabold text-lg">إضافة طالب جديد</h3>
+          <button type="button" id="student-cancel-btn" onclick="resetStudentForm()" class="hidden text-xs text-red-600 font-bold hover:underline">إلغاء التعديل</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">كود الطالب *</label>
+            <input id="st-code" type="text" dir="ltr" required placeholder="ZNN-104"
+              class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm font-bold uppercase focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الفرع *</label>
+            <input id="st-branch" type="text" required placeholder="الفرع الرئيسي"
+              class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">اسم الطالب بالكامل *</label>
+          <input id="st-name" type="text" required placeholder="مثال: حمزة إبراهيم علي"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">الحلقة / المسار *</label>
+          <input id="st-halaqah" type="text" required placeholder="مثال: حلقة النور - الحفظ المتقن"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold mb-1">السورة الحالية *</label>
+            <input id="st-surah" type="text" required placeholder="سورة يس"
+              class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">الرصيد *</label>
+            <input id="st-juz" type="text" required placeholder="4 أجزاء"
+              class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">التقييم *</label>
+            <select id="st-rating" class="w-full bg-ivory border border-navy/20 rounded-xl px-2 py-2.5 text-sm focus:outline-none focus:border-gold">
+              <option value="ممتاز جداً">ممتاز جداً</option>
+              <option value="ممتاز">ممتاز</option>
+              <option value="متقن">متقن</option>
+              <option value="جيد جداً">جيد جداً</option>
+              <option value="يحتاج مراجعة">يحتاج مراجعة</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">ملاحظات المتابعة والحضور</label>
+          <textarea id="st-notes" rows="2" placeholder="مثال: مواظب على الحضور وأتم تسميع الصفحة بنجاح"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <button type="submit" id="student-submit-btn" class="w-full bg-gold text-navy font-bold py-3 rounded-xl hover:opacity-90 transition">
+          إضافة الطالب وحفظه
+        </button>
+      </form>
+
+      <div class="lg:col-span-7 bg-white border border-gold/25 rounded-3xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-extrabold text-lg">قائمة الطلاب المسجلين</h3>
+          <input id="admin-student-search" oninput="renderAdminStudents()" type="text" placeholder="ابحث بالاسم أو الكود أو الفرع..."
+            class="bg-ivory border border-navy/20 rounded-xl px-3.5 py-2 text-xs sm:w-64 focus:outline-none focus:border-gold" />
+        </div>
+        <div id="admin-students-list" class="space-y-3 max-h-[520px] overflow-y-auto pl-1"></div>
+      </div>
+    </section>
+
+    <!-- ب) قسم إدارة الأخبار والبوستات -->
+    <section id="admin-panel-news" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+      <form onsubmit="saveNewsForm(event)" class="lg:col-span-5 bg-white border border-gold/25 rounded-3xl p-6 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 id="news-form-title" class="font-extrabold text-lg">إضافة خبر أو بوست</h3>
+          <button type="button" id="news-cancel-btn" onclick="resetNewsForm()" class="hidden text-xs text-red-600 font-bold hover:underline">إلغاء التعديل</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">عنوان الخبر *</label>
+          <input id="nw-title" type="text" required placeholder="مثال: تكريم حفظة جزء عمّ"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">التصنيف *</label>
+            <select id="nw-category" class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold">
+              <option value="إعلان">إعلان</option>
+              <option value="تكريم">تكريم</option>
+              <option value="فعالية">فعالية</option>
+              <option value="تنبيه">تنبيه</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">التاريخ *</label>
+            <input id="nw-date" type="date" required
+              class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">محتوى الخبر *</label>
+          <textarea id="nw-body" rows="4" required placeholder="اكتب تفاصيل الخبر أو البوست هنا..."
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <button type="submit" id="news-submit-btn" class="w-full bg-gold text-navy font-bold py-3 rounded-xl hover:opacity-90 transition">
+          نشر الخبر الآن
+        </button>
+      </form>
+
+      <div class="lg:col-span-7 bg-white border border-gold/25 rounded-3xl p-6 space-y-4">
+        <h3 class="font-extrabold text-lg">الأخبار والبوستات المنشورة</h3>
+        <div id="admin-news-list" class="space-y-3 max-h-[500px] overflow-y-auto pl-1"></div>
+      </div>
+    </section>
+
+    <!-- ج) قسم إدارة الفيديوهات والدروس -->
+    <section id="admin-panel-videos" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+      <form onsubmit="saveVideoForm(event)" class="lg:col-span-5 bg-white border border-gold/25 rounded-3xl p-6 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <h3 id="video-form-title" class="font-extrabold text-lg">إضافة درس أو فيديو</h3>
+          <button type="button" id="video-cancel-btn" onclick="resetVideoForm()" class="hidden text-xs text-red-600 font-bold hover:underline">إلغاء التعديل</button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">عنوان الفيديو / الدرس *</label>
+          <input id="vd-title" type="text" required placeholder="مثال: أحكام النون الساكنة والتنوين"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">المسار / اسم المعلم *</label>
+          <input id="vd-tag" type="text" required placeholder="مثال: تجويد - الشيخ أحمد الزنون"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">رابط الفيديو (يوتيوب أو رابط مباشر) *</label>
+          <input id="vd-url" type="url" dir="ltr" required placeholder="https://www.youtube.com/watch?v=..."
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">وصف مختصر</label>
+          <textarea id="vd-desc" rows="3" placeholder="نبذة سريعة عن محتوى الدرس..."
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-gold"></textarea>
+        </div>
+
+        <button type="submit" id="video-submit-btn" class="w-full bg-gold text-navy font-bold py-3 rounded-xl hover:opacity-90 transition">
+          إضافة الدرس الآن
+        </button>
+      </form>
+
+      <div class="lg:col-span-7 bg-white border border-gold/25 rounded-3xl p-6 space-y-4">
+        <h3 class="font-extrabold text-lg">الدروس والفيديوهات المنشورة</h3>
+        <div id="admin-videos-list" class="space-y-3 max-h-[500px] overflow-y-auto pl-1"></div>
+      </div>
+    </section>
+
+    <!-- د) قسم إعدادات الإدارة -->
+    <section id="admin-panel-settings" class="hidden max-w-xl bg-white border border-gold/25 rounded-3xl p-6 space-y-4">
+      <h3 class="font-extrabold text-lg">تغيير الرقم السري للإدارة</h3>
+      <p class="text-xs text-navy/70">الرقم السري الافتراضي هو <b>1234</b>. يمكنك تغييره هنا وحفظه على هذا المتصفح.</p>
+      <form onsubmit="changeAdminPin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold mb-1">الرقم السري الجديد</label>
+          <input id="new-admin-pin" type="password" dir="ltr" required minlength="4" placeholder="أدخل 4 أرقام أو أكثر"
+            class="w-full bg-ivory border border-navy/20 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-gold" />
+        </div>
+        <button type="submit" class="bg-navy text-gold font-bold px-6 py-2.5 rounded-xl text-sm">
+          حفظ الرقم السري الجديد
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- نافذة إدخال الرقم السري للإدارة -->
+  <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white border border-gold/40 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg">دخول إدارة الأكاديمية</h3>
+        <button onclick="closeAdminModal()" class="text-navy/50 hover:text-navy font-bold text-lg">✕</button>
+      </div>
+      <p class="text-xs text-navy/70">هذه اللوحة مخصصة لفريق الأكاديمية لإضافة وتعديل الطلاب والأخبار والدروس.</p>
+      <div id="admin-modal-error" class="hidden bg-red-50 text-red-700 border border-red-200 rounded-xl px-3 py-2 text-xs font-bold"></div>
+      <form onsubmit="verifyAdminPin(event)" class="space-y-3">
+        <input id="admin-pin-input" type="password" dir="ltr" required placeholder="أدخل الرقم السري (الافتراضي 1234)"
+          class="w-full bg-ivory border border-navy/20 rounded-xl px-4 py-3 text-center font-bold focus:outline-none focus:border-gold" />
+        <button type="submit" class="w-full bg-navy text-gold font-bold py-3 rounded-xl hover:opacity-95 transition">
+          فتح لوحة الإدارة
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- التذييل -->
+  <footer class="bg-navy text-ivory/80 text-xs py-5 px-4 border-t border-gold/25">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center">
+      <span>أكاديمية الزنون لتحفيظ القرآن الكريم © 2026</span>
+      <button onclick="openAdminGate()" class="text-gold/80 hover:text-gold font-bold transition">
+        🔒 إدارة الأكاديمية
+      </button>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================
+    // الرقم السري الافتراضي للإدارة (يمكنك تغييره من هنا بسهولة)
+    // =========================================================
+    const DEFAULT_ADMIN_PIN = '1234';
+
+    const STORAGE_KEYS = {
+      students: 'zanoun_students_db',
+      news: 'zanoun_news_db',
+      videos: 'zanoun_videos_db',
+      linked: 'zanoun_demo_children',
+      pin: 'zanoun_admin_pin'
+    };
+
+    const INITIAL_STUDENTS = [
+      { code: 'ZNN-101', name: 'عمر محمد أحمد', branch: 'الفرع الرئيسي', halaqah: 'حلقة النور - الحفظ المتقن', surah: 'سورة الملك', juz: '3.5 جزء', rating: 'ممتاز', notes: 'مواظب على الورد اليومي وحفظ متقن.' },
+      { code: 'ZNN-102', name: 'عائشة محمد أحمد', branch: 'فرع البراعم', halaqah: 'حلقة البراعم - التأسيس', surah: 'سورة النبأ', juz: '1 جزء', rating: 'ممتاز جداً', notes: 'أداء مميز في التلقين وتجويد الحروف.' },
+      { code: 'ZNN-103', name: 'يوسف خالد الزنون', branch: 'القسم الإلكتروني (أونلاين)', halaqah: 'حلقة الفرقان - المراجعة', surah: 'سورة البقرة', juz: '12 جزء', rating: 'متقن', notes: 'مستمر في تثبيت المحفوظ الأسبوعي.' }
+    ];
+
+    const INITIAL_NEWS = [
+      { id: 'nw-1', title: 'انطلاق مسابقة الزنون السنوية للقرآن الكريم', category: 'فعالية', date: '2026-11-20', body: 'تعلن إدارة الأكاديمية عن فتح باب التسجيل في المسابقة السنوية لجميع المستويات وفروع الأكاديمية.' },
+      { id: 'nw-2', title: 'تكريم أوائل حلقات الحفظ المتقن لهذا الشهر', category: 'تكريم', date: '2026-11-15', body: 'نهنئ أبناءنا وبناتنا المتفوقين في اختبارات التقييم الشهري، سائلين الله لهم الثبات والإتقان.' }
+    ];
+
+    const INITIAL_VIDEOS = [
+      { id: 'vd-1', title: 'تلاوة تعليمية — سورة الملك', tag: 'تلاوة وتلقين', url: 'https://www.youtube.com/watch?v=9bZkp7q19f0', desc: 'استماع وترديد للمقطع الأسبوعي المقرر لطلاب حلقة النور.' }
+    ];
+
+    function loadData(key, fallback) {
+      const saved = localStorage.getItem(key);
+      if (saved === null) {
+        localStorage.setItem(key, JSON.stringify(fallback));
+        return JSON.parse(JSON.stringify(fallback));
+      }
+      try { return JSON.parse(saved); } catch { return JSON.parse(JSON.stringify(fallback)); }
+    }
+
+    function saveData(key, data) {
+      localStorage.setItem(key, JSON.stringify(data));
+    }
+
+    let studentsDB = loadData(STORAGE_KEYS.students, INITIAL_STUDENTS);
+    let newsDB = loadData(STORAGE_KEYS.news, INITIAL_NEWS);
+    let videosDB = loadData(STORAGE_KEYS.videos, INITIAL_VIDEOS);
+    let linked = JSON.parse(localStorage.getItem(STORAGE_KEYS.linked) || '[]');
+
+    let isAdminAuth = sessionStorage.getItem('zanoun_admin_auth') === '1';
+    let editingStudentCode = null;
+    let editingNewsId = null;
+    let editingVideoId = null;
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_ADMIN_PIN;
+    }
+
+    // ==================== التنقل بين الشاشات ====================
+    function showView(view) {
+      if (view === 'admin' && !isAdminAuth) {
+        openAdminGate();
+        return;
+      }
+      document.getElementById('view-home').classList.toggle('hidden', view !== 'home');
+      document.getElementById('view-portal').classList.toggle('hidden', view !== 'portal');
+      document.getElementById('view-admin').classList.toggle('hidden', view !== 'admin');
+      document.getElementById('header-admin-btn').classList.toggle('hidden', !isAdminAuth);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== بوابة الإدارة والرقم السري ====================
+    function openAdminGate() {
+      if (isAdminAuth) {
+        showView('admin');
+        return;
+      }
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-modal-error').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-pin-input').focus(), 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      const inputPin = document.getElementById('admin-pin-input').value.trim();
+      if (inputPin === getAdminPin()) {
+        isAdminAuth = true;
+        sessionStorage.setItem('zanoun_admin_auth', '1');
+        closeAdminModal();
+        refreshAllUI();
+        showView('admin');
+      } else {
+        const err = document.getElementById('admin-modal-error');
+        err.textContent = 'الرقم السري غير صحيح، حاول مرة أخرى.';
+        err.classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminAuth = false;
+      sessionStorage.removeItem('zanoun_admin_auth');
+      showView('home');
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['students', 'news', 'videos', 'settings'];
+      tabs.forEach(t => {
+        document.getElementById('admin-panel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('admin-tab-' + t).className = t === tab
+          ? 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-navy text-gold'
+          : 'py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-navy/70';
+      });
+    }
+
+    function showAdminAlert(text, ok = true) {
+      const box = document.getElementById('admin-alert');
+      box.textContent = text;
+      box.className = 'rounded-xl px-4 py-3 text-sm font-semibold ' + (ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200');
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 3500);
+    }
+
+    function changeAdminPin(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (newPin.length < 4) return showAdminAlert('يفضل أن يكون الرقم السري 4 خانات على الأقل.', false);
+      localStorage.setItem(STORAGE_KEYS.pin, newPin);
+      document.getElementById('new-admin-pin').value = '';
+      showAdminAlert('تم تحديث الرقم السري للإدارة بنجاح.');
+    }
+
+    // ==================== إدارة الطلاب ====================
+    function saveStudentForm(e) {
+      e.preventDefault();
+      const student = {
+        code: document.getElementById('st-code').value.trim().toUpperCase(),
+        branch: document.getElementById('st-branch').value.trim(),
+        name: document.getElementById('st-name').value.trim(),
+        halaqah: document.getElementById('st-halaqah').value.trim(),
+        surah: document.getElementById('st-surah').value.trim(),
+        juz: document.getElementById('st-juz').value.trim(),
+        rating: document.getElementById('st-rating').value,
+        notes: document.getElementById('st-notes').value.trim()
+      };
+
+      const duplicate = studentsDB.some(s => s.code === student.code && s.code !== editingStudentCode);
+      if (duplicate) return showAdminAlert('هذا الكود مستخدم لطالب آخر بالفعل!', false);
+
+      if (editingStudentCode) {
+        const idx = studentsDB.findIndex(s => s.code === editingStudentCode);
+        if (idx !== -1) studentsDB[idx] = student;
+        linked = linked.map(c => (c.code === editingStudentCode ? student : c));
+        saveData(STORAGE_KEYS.linked, linked);
+        showAdminAlert('تم تعديل بيانات الطالب «' + student.name + '» بنجاح.');
+      } else {
+        studentsDB.unshift(student);
+        showAdminAlert('تمت إضافة الطالب «' + student.name + '» بنجاح.');
+      }
+
+      saveData(STORAGE_KEYS.students, studentsDB);
+      resetStudentForm();
+      refreshAllUI();
+    }
+
+    function editStudent(code) {
+      const s = studentsDB.find(x => x.code === code);
+      if (!s) return;
+      editingStudentCode = s.code;
+      document.getElementById('st-code').value = s.code;
+      document.getElementById('st-branch').value = s.branch || '';
+      document.getElementById('st-name').value = s.name;
+      document.getElementById('st-halaqah').value = s.halaqah;
+      document.getElementById('st-surah').value = s.surah;
+      document.getElementById('st-juz').value = s.juz;
+      document.getElementById('st-rating').value = s.rating;
+      document.getElementById('st-notes').value = s.notes || '';
+      document.getElementById('student-form-title').textContent = 'تعديل بيانات طالب';
+      document.getElementById('student-submit-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('student-cancel-btn').classList.remove('hidden');
+      switchAdminTab('students');
+    }
+
+    function deleteStudent(code) {
+      if (!confirm('هل تريد حذف هذا الطالب نهائياً؟')) return;
+      studentsDB = studentsDB.filter(s => s.code !== code);
+      linked = linked.filter(c => c.code !== code);
+      saveData(STORAGE_KEYS.students, studentsDB);
+      saveData(STORAGE_KEYS.linked, linked);
+      if (editingStudentCode === code) resetStudentForm();
+      showAdminAlert('تم حذف الطالب.');
+      refreshAllUI();
+    }
+
+    function resetStudentForm() {
+      editingStudentCode = null;
+      document.getElementById('st-code').value = '';
+      document.getElementById('st-branch').value = '';
+      document.getElementById('st-name').value = '';
+      document.getElementById('st-halaqah').value = '';
+      document.getElementById('st-surah').value = '';
+      document.getElementById('st-juz').value = '';
+      document.getElementById('st-rating').value = 'ممتاز جداً';
+      document.getElementById('st-notes').value = '';
+      document.getElementById('student-form-title').textContent = 'إضافة طالب جديد';
+      document.getElementById('student-submit-btn').textContent = 'إضافة الطالب وحفظه';
+      document.getElementById('student-cancel-btn').classList.add('hidden');
+    }
+
+    function renderAdminStudents() {
+      const container = document.getElementById('admin-students-list');
+      const query = (document.getElementById('admin-student-search').value || '').trim().toLowerCase();
+      const filtered = studentsDB.filter(s =>
+        s.name.toLowerCase().includes(query) ||
+        s.code.toLowerCase().includes(query) ||
+        (s.branch || '').toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-center text-xs text-navy/60 bg-ivory p-6 rounded-2xl">لا توجد نتائج مطابقة.</p>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(s => `
+        <div class="bg-ivory border border-gold/30 rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-navy text-gold text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHtml(s.code)}</span>
+              <b class="text-sm">${escapeHtml(s.name)}</b>
+              <span class="text-[11px] bg-white border border-gold/30 px-2 py-0.5 rounded-lg">${escapeHtml(s.branch || 'الفرع الرئيسي')}</span>
+            </div>
+            <div class="flex gap-3 text-xs font-bold">
+              <button onclick="editStudent('${escapeHtml(s.code)}')" class="text-navy hover:text-gold">تعديل</button>
+              <button onclick="deleteStudent('${escapeHtml(s.code)}')" class="text-red-600 hover:underline">حذف</button>
+            </div>
+          </div>
+          <div class="text-xs text-navy/75">${escapeHtml(s.halaqah)} — <b>${escapeHtml(s.surah)}</b> (${escapeHtml(s.juz)}) — <span class="text-emerald-700 font-bold">${escapeHtml(s.rating)}</span></div>
+          ${s.notes ? `<div class="text-[11px] text-navy/65 bg-white/80 rounded-xl px-3 py-1.5 border border-gold/15">📝 ${escapeHtml(s.notes)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // ==================== إدارة الأخبار والبوستات ====================
+    function saveNewsForm(e) {
+      e.preventDefault();
+      const item = {
+        id: editingNewsId || 'nw-' + Date.now(),
+        title: document.getElementById('nw-title').value.trim(),
+        category: document.getElementById('nw-category').value,
+        date: document.getElementById('nw-date').value,
+        body: document.getElementById('nw-body').value.trim()
+      };
+
+      if (editingNewsId) {
+        const idx = newsDB.findIndex(n => n.id === editingNewsId);
+        if (idx !== -1) newsDB[idx] = item;
+        showAdminAlert('تم تعديل الخبر بنجاح.');
+      } else {
+        newsDB.unshift(item);
+        showAdminAlert('تم نشر الخبر في الصفحة الرئيسية.');
+      }
+
+      saveData(STORAGE_KEYS.news, newsDB);
+      resetNewsForm();
+      refreshAllUI();
+    }
+
+    function editNews(id) {
+      const n = newsDB.find(x => x.id === id);
+      if (!n) return;
+      editingNewsId = n.id;
+      document.getElementById('nw-title').value = n.title;
+      document.getElementById('nw-category').value = n.category;
+      document.getElementById('nw-date').value = n.date;
+      document.getElementById('nw-body').value = n.body;
+      document.getElementById('news-form-title').textContent = 'تعديل الخبر';
+      document.getElementById('news-submit-btn').textContent = 'حفظ تعديلات الخبر';
+      document.getElementById('news-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteNews(id) {
+      if (!confirm('هل تريد حذف هذا الخبر؟')) return;
+      newsDB = newsDB.filter(n => n.id !== id);
+      saveData(STORAGE_KEYS.news, newsDB);
+      if (editingNewsId === id) resetNewsForm();
+      showAdminAlert('تم حذف الخبر.');
+      refreshAllUI();
+    }
+
+    function resetNewsForm() {
+      editingNewsId = null;
+      document.getElementById('nw-title').value = '';
+      document.getElementById('nw-category').value = 'إعلان';
+      document.getElementById('nw-date').value = new Date().toISOString().split('T')[0];
+      document.getElementById('nw-body').value = '';
+      document.getElementById('news-form-title').textContent = 'إضافة خبر أو بوست';
+      document.getElementById('news-submit-btn').textContent = 'نشر الخبر الآن';
+      document.getElementById('news-cancel-btn').classList.add('hidden');
+    }
+
+    function renderPublicAndAdminNews() {
+      const pub = document.getElementById('public-news-list');
+      const adm = document.getElementById('admin-news-list');
+
+      if (newsDB.length === 0) {
+        pub.innerHTML = '<p class="sm:col-span-2 lg:col-span-3 text-center text-xs text-navy/60 bg-white border border-gold/20 p-6 rounded-2xl">لا توجد أخبار منشورة حالياً.</p>';
+        adm.innerHTML = '<p class="text-center text-xs text-navy/60 bg-ivory p-6 rounded-2xl">لا توجد أخبار بعد.</p>';
+        return;
+      }
+
+      pub.innerHTML = newsDB.map(n => `
+        <article class="bg-white border border-gold/25 rounded-2xl p-5 flex flex-col justify-between space-y-3">
+          <div>
+            <div class="flex items-center justify-between text-xs mb-2">
+              <span class="bg-gold/15 text-navy font-bold px-2.5 py-0.5 rounded-lg border border-gold/30">${escapeHtml(n.category)}</span>
+              <span class="text-navy/55">${escapeHtml(n.date)}</span>
+            </div>
+            <h3 class="font-bold text-base leading-snug">${escapeHtml(n.title)}</h3>
+            <p class="text-xs text-navy/75 mt-2 leading-relaxed">${escapeHtml(n.body)}</p>
+          </div>
+        </article>
+      `).join('');
+
+      adm.innerHTML = newsDB.map(n => `
+        <div class="bg-ivory border border-gold/30 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-navy text-gold text-[11px] font-bold px-2 py-0.5 rounded-lg">${escapeHtml(n.category)}</span>
+              <b class="text-sm">${escapeHtml(n.title)}</b>
+            </div>
+            <div class="flex gap-3 text-xs font-bold shrink-0">
+              <button onclick="editNews('${escapeHtml(n.id)}')" class="text-navy hover:text-gold">تعديل</button>
+              <button onclick="deleteNews('${escapeHtml(n.id)}')" class="text-red-600 hover:underline">حذف</button>
+            </div>
+          </div>
+          <p class="text-xs text-navy/70">${escapeHtml(n.body)}</p>
+          <span class="block text-[11px] text-navy/50">${escapeHtml(n.date)}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== إدارة الفيديوهات والدروس ====================
+    function getYoutubeId(url) {
+      const match = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function saveVideoForm(e) {
+      e.preventDefault();
+      const item = {
+        id: editingVideoId || 'vd-' + Date.now(),
+        title: document.getElementById('vd-title').value.trim(),
+        tag: document.getElementById('vd-tag').value.trim(),
+        url: document.getElementById('vd-url').value.trim(),
+        desc: document.getElementById('vd-desc').value.trim()
+      };
+
+      if (editingVideoId) {
+        const idx = videosDB.findIndex(v => v.id === editingVideoId);
+        if (idx !== -1) videosDB[idx] = item;
+        showAdminAlert('تم تعديل الفيديو بنجاح.');
+      } else {
+        videosDB.unshift(item);
+        showAdminAlert('تمت إضافة الدرس المرئي في الصفحة الرئيسية.');
+      }
+
+      saveData(STORAGE_KEYS.videos, videosDB);
+      resetVideoForm();
+      refreshAllUI();
+    }
+
+    function editVideo(id) {
+      const v = videosDB.find(x => x.id === id);
+      if (!v) return;
+      editingVideoId = v.id;
+      document.getElementById('vd-title').value = v.title;
+      document.getElementById('vd-tag').value = v.tag;
+      document.getElementById('vd-url').value = v.url;
+      document.getElementById('vd-desc').value = v.desc || '';
+      document.getElementById('video-form-title').textContent = 'تعديل الدرس';
+      document.getElementById('video-submit-btn').textContent = 'حفظ تعديلات الدرس';
+      document.getElementById('video-cancel-btn').classList.remove('hidden');
+    }
+
+    function deleteVideo(id) {
+      if (!confirm('هل تريد حذف هذا الفيديو؟')) return;
+      videosDB = videosDB.filter(v => v.id !== id);
+      saveData(STORAGE_KEYS.videos, videosDB);
+      if (editingVideoId === id) resetVideoForm();
+      showAdminAlert('تم حذف الدرس.');
+      refreshAllUI();
+    }
+
+    function resetVideoForm() {
+      editingVideoId = null;
+      document.getElementById('vd-title').value = '';
+      document.getElementById('vd-tag').value = '';
+      document.getElementById('vd-url').value = '';
+      document.getElementById('vd-desc').value = '';
+      document.getElementById('video-form-title').textContent = 'إضافة درس أو فيديو';
+      document.getElementById('video-submit-btn').textContent = 'إضافة الدرس الآن';
+      document.getElementById('video-cancel-btn').classList.add('hidden');
+    }
+
+    function renderPublicAndAdminVideos() {
+      const pub = document.getElementById('public-videos-list');
+      const adm = document.getElementById('admin-videos-list');
+
+      if (videosDB.length === 0) {
+        pub.innerHTML = '<p class="sm:col-span-2 lg:col-span-3 text-center text-xs text-navy/60 bg-white border border-gold/20 p-6 rounded-2xl">لا توجد دروس مرئية مضافة حالياً.</p>';
+        adm.innerHTML = '<p class="text-center text-xs text-navy/60 bg-ivory p-6 rounded-2xl">لا توجد فيديوهات بعد.</p>';
+        return;
+      }
+
+      pub.innerHTML = videosDB.map(v => {
+        const ytId = getYoutubeId(v.url);
+        const media = ytId
+          ? `<iframe class="w-full aspect-video bg-navy" src="https://www.youtube.com/embed/${ytId}" title="${escapeHtml(v.title)}" allowfullscreen loading="lazy"></iframe>`
+          : `<a href="${escapeHtml(v.url)}" target="_blank" rel="noopener" class="aspect-video bg-navy text-gold flex flex-col items-center justify-center gap-2 font-bold text-sm hover:opacity-90">▶ مشاهدة الدرس في نافذة جديدة</a>`;
+        return `
+          <div class="bg-white border border-gold/25 rounded-2xl overflow-hidden flex flex-col">
+            ${media}
+            <div class="p-4 space-y-1.5 flex-1">
+              <span class="text-[11px] font-bold text-gold">${escapeHtml(v.tag)}</span>
+              <h3 class="font-bold text-base">${escapeHtml(v.title)}</h3>
+              ${v.desc ? `<p class="text-xs text-navy/70 leading-relaxed">${escapeHtml(v.desc)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      adm.innerHTML = videosDB.map(v => `
+        <div class="bg-ivory border border-gold/30 rounded-2xl p-4 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-gold block">${escapeHtml(v.tag)}</span>
+              <b class="text-sm">${escapeHtml(v.title)}</b>
+            </div>
+            <div class="flex gap-3 text-xs font-bold shrink-0">
+              <button onclick="editVideo('${escapeHtml(v.id)}')" class="text-navy hover:text-gold">تعديل</button>
+              <button onclick="deleteVideo('${escapeHtml(v.id)}')" class="text-red-600 hover:underline">حذف</button>
+            </div>
+          </div>
+          ${v.desc ? `<p class="text-xs text-navy/70">${escapeHtml(v.desc)}</p>` : ''}
+          <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener" dir="ltr" class="block text-[11px] text-navy/60 underline truncate">${escapeHtml(v.url)}</a>
+        </div>
+      `).join('');
+    }
+
+    // ==================== بوابة ولي الأمر والبحث بالكود ====================
+    function switchTab(tab) {
+      const isCode = tab === 'code';
+      document.getElementById('panel-code').classList.toggle('hidden', !isCode);
+      document.getElementById('panel-login').classList.toggle('hidden', isCode);
+      document.getElementById('tab-code-btn').className = isCode ? 'py-2.5 rounded-xl text-sm font-bold bg-navy text-gold' : 'py-2.5 rounded-xl text-sm font-bold text-navy/70';
+      document.getElementById('tab-login-btn').className = !isCode ? 'py-2.5 rounded-xl text-sm font-bold bg-navy text-gold' : 'py-2.5 rounded-xl text-sm font-bold text-navy/70';
+    }
+
+    function showAlert(text, ok) {
+      const box = document.getElementById('alert-box');
+      box.textContent = text;
+      box.className = 'rounded-xl px-4 py-3 text-sm font-semibold ' + (ok ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-red-50 text-red-800 border border-red-200');
+      box.classList.remove('hidden');
+    }
+
+    function quickFill(code) {
+      document.getElementById('code-input').value = code;
+    }
+
+    function renderQuickFillButtons() {
+      const container = document.getElementById('quick-fill-container');
+      const sample = studentsDB.slice(0, 4);
+      if (sample.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = '<span class="text-navy/60">أكواد متاحة للتجربة:</span>' +
+        sample.map(s => `<button type="button" onclick="quickFill('${escapeHtml(s.code)}')" class="px-2.5 py-1 rounded-lg bg-ivory border border-gold/40 font-bold">${escapeHtml(s.code)}</button>`).join('');
+    }
+
+    function addStudentByCode(e) {
+      e.preventDefault();
+      const code = document.getElementById('code-input').value.trim().toUpperCase();
+      const student = studentsDB.find(s => s.code === code);
+      if (!student) return showAlert('كود غير موجود حالياً. تأكد من كتابة الكود الصحيح أو إضافته من لوحة الإدارة.', false);
+      if (linked.some(c => c.code === code)) return showAlert('هذا الطالب مضاف بالفعل.', false);
+
+      linked.push(student);
+      saveData(STORAGE_KEYS.linked, linked);
+      document.getElementById('code-input').value = '';
+      showAlert('تمت إضافة الطالب «' + student.name + '» بنجاح.', true);
+      renderChildren();
+    }
+
+    function removeChild(code) {
+      linked = linked.filter(c => c.code !== code);
+      saveData(STORAGE_KEYS.linked, linked);
+      renderChildren();
+    }
+
+    function demoLogin(e) {
+      e.preventDefault();
+      showAlert('تم تسجيل الدخول بنجاح! يمكنك الآن ربط الأبناء بالكود.', true);
+      switchTab('code');
+    }
+
+    function renderChildren() {
+      const list = document.getElementById('children-list');
+      // مزامنة بيانات الأبناء المربوطين مع أحدث بيانات من لوحة الإدارة
+      linked = linked.map(item => studentsDB.find(s => s.code === item.code) || item);
+      document.getElementById('children-count').textContent = linked.length;
+      list.innerHTML = '';
+
+      if (linked.length === 0) {
+        list.innerHTML = '<p class="sm:col-span-2 text-center text-xs text-navy/60 bg-ivory p-5 rounded-2xl">لا يوجد أبناء مضافون بعد. أدخل الكود بالأعلى للبدء.</p>';
+        return;
+      }
+
+      linked.forEach(c => {
+        const card = document.createElement('div');
+        card.className = 'bg-ivory border border-gold/35 rounded-2xl p-4 space-y-2';
+        card.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="bg-navy text-gold text-xs font-bold px-2.5 py-0.5 rounded-lg">${escapeHtml(c.code)}</span>
+              ${c.branch ? `<span class="text-[11px] bg-white border border-gold/30 px-2 py-0.5 rounded-lg">${escapeHtml(c.branch)}</span>` : ''}
+            </div>
+            <button onclick="removeChild('${escapeHtml(c.code)}')" class="text-xs text-red-600 font-bold hover:underline">حذف</button>
+          </div>
+          <div class="font-extrabold text-base">${escapeHtml(c.name)}</div>
+          <div class="text-xs text-navy/70">${escapeHtml(c.halaqah)}</div>
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gold/20 text-xs">
+            <div><span class="text-navy/60 block">الحفظ</span><b>${escapeHtml(c.surah)}</b></div>
+            <div><span class="text-navy/60 block">الرصيد</span><b>${escapeHtml(c.juz)}</b></div>
+            <div><span class="text-navy/60 block">التقييم</span><b class="text-emerald-700">${escapeHtml(c.rating)}</b></div>
+          </div>
+          ${c.notes ? `<div class="text-[11px] text-navy/70 bg-white/80 rounded-xl px-3 py-2 border border-gold/20">📝 ${escapeHtml(c.notes)}</div>` : ''}
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    // ==================== تحديث جميع الواجهات ====================
+    function refreshAllUI() {
+      document.getElementById('stat-students').textContent = studentsDB.length;
+      document.getElementById('stat-news').textContent = newsDB.length;
+      document.getElementById('stat-videos').textContent = videosDB.length;
+      document.getElementById('header-admin-btn').classList.toggle('hidden', !isAdminAuth);
+
+      renderQuickFillButtons();
+      renderChildren();
+      renderAdminStudents();
+      renderPublicAndAdminNews();
+      renderPublicAndAdminVideos();
+    }
+
+    // تهيئة أولية عند فتح الصفحة
+    document.getElementById('nw-date').value = new Date().toISOString().split('T')[0];
+    refreshAllUI();
+  </script>
+</body>
+</html>
